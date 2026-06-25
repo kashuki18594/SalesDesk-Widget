@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vite + React</title>
+  <script src="https://live.zwidgets.com/js-sdk/1.2/ZohoEmbededAppSDK.min.js"></script>
+  <script type="module" crossorigin src="./assets/index-pz4db1kq.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Dp6nAOk_.css">
+</head>
+
+<body>
+  <div id="root"></div>
+
+  <script>
+    ZOHO.embeddedApp.on("PageLoad", function (BOMData) {
+      console.log("BOM Data:", BOMData);
+      window.BOMID = BOMData?.EntityId?.[0];
+      // window.BOMID = BOMData?.EntityId;
+
+      ZOHO.CRM.UI.Resize({
+        height: "90%",
+        width: "80%"
+      }).then(function (response) {
+        console.log(response);
+      });
+
+    });
+    ZOHO.embeddedApp.init();
+  </script>
+</body>
+
+</html>
